@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Customer Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .dashboard-card{
+            background:white;
+            border-radius:12px;
+            padding:20px;
+            box-shadow:0 2px 10px rgba(0,0,0,.1);
+            margin-bottom:20px;
+        }
+
+        .ride-card{
+            border:1px solid #ddd;
+            border-radius:10px;
+            padding:15px;
+            margin-bottom:15px;
+            background:#fafafa;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-4">
+
+    <span class="navbar-brand">
+        SMART RIDE DISPATCH
+    </span>
+
+    <a href="/logout"
+       class="btn btn-warning">
+        Logout
+    </a>
+
+</nav>
+
+<div class="container-fluid mt-4">
+
+<div class="row">
+
+<!-- LEFT SIDE -->
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>Book Ride</h4>
+
+<form action="/bookRide" method="post">
+
+<input type="hidden"
+       name="customerId"
+       th:value="${customer.id}">
+
+<input
+type="text"
+name="pickup"
+class="form-control mb-3"
+placeholder="Pickup Location"
+required>
+
+<input
+type="text"
+name="destination"
+class="form-control mb-3"
+placeholder="Destination"
+required>
+
+<button
+class="btn btn-warning w-100">
+
+Request Ride
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- CENTER -->
+
+<div class="col-md-6">
+
+<div class="dashboard-card">
+
+<h3>My Ride Requests</h3>
+
+<div th:if="${rides.isEmpty()}">
+
+<div class="alert alert-info">
+
+No Active Ride Requests
+
+</div>
+
+</div>
+
+<div
+th:each="ride : ${rides}"
+class="ride-card"
+style="position:relative;">
+
+<!-- Remove Button -->
+<form th:action="@{/customer/deleteRide}"
+      method="post"
+      style="position:absolute; top:10px; right:10px;">
+
+    <input type="hidden"
+           name="rideId"
+           th:value="${ride.id}">
+
+    <button type="submit"
+            style="border:none;
+                   background:none;
+                   color:red;
+                   font-size:24px;
+                   font-weight:bold;
+                   cursor:pointer;">
+        &times;
+    </button>
+
+</form>
+
+<h5>
+
+Ride #
+<span th:text="${ride.id}"></span>
+
+</h5>
+
+<table class="table">
+
+<tr>
+
+<th>Pickup</th>
+
+<td th:text="${ride.pickup}"></td>
+
+</tr>
+
+<tr>
+
+<th>Destination</th>
+
+<td th:text="${ride.destination}"></td>
+
+</tr>
+
+<tr>
+
+<th>Driver</th>
+
+<td th:text="${ride.driver != null ? ride.driver.name : 'Waiting for Driver'}"></td>
+
+</tr>
+
+<tr>
+
+<th>Fare</th>
+
+<td>
+
+₹<span th:text="${ride.fare}"></span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>Distance</th>
+
+<td>
+
+<span th:text="${ride.distance}"></span> km
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td>
+
+<span class="badge bg-warning text-dark"
+      th:text="${ride.status}">
+</span>
+
+</td>
+
+</tr>
+<tr th:if="${ride.status == 'COMPLETED' && ride.rating == null}">
+
+    <th>Rate Driver</th>
+
+    <td>
+
+        <form th:action="@{/customer/rateDriver}"
+              method="post">
+
+            <input type="hidden"
+                   name="rideId"
+                   th:value="${ride.id}">
+
+            <input type="radio"
+                   name="rating"
+                   value="1"
+                   required> ⭐
+
+            <input type="radio"
+                   name="rating"
+                   value="2"> ⭐⭐
+
+            <input type="radio"
+                   name="rating"
+                   value="3"> ⭐⭐⭐
+
+            <input type="radio"
+                   name="rating"
+                   value="4"> ⭐⭐⭐⭐
+
+            <input type="radio"
+                   name="rating"
+                   value="5"> ⭐⭐⭐⭐⭐
+
+            <br><br>
+
+            <button class="btn btn-success btn-sm">
+                Submit Rating
+            </button>
+
+        </form>
+
+    </td>
+
+</tr>
+
+<tr th:if="${ride.rating != null}">
+
+    <th>Your Rating</th>
+
+    <td>
+        ⭐
+        <span th:text="${ride.rating}">
+        </span>
+        / 5
+    </td>
+
+</tr>
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>Fare Information</h4>
+
+<div th:if="${rides.isEmpty()}">
+
+<p>
+
+Book a ride to see fare estimate.
+
+</p>
+
+</div>
+
+<div
+th:each="ride : ${rides}">
+
+<p>
+
+<b>Estimated Fare :</b>
+
+₹<span th:text="${ride.fare}"></span>
+
+</p>
+
+<p>
+
+<b>Distance :</b>
+
+<span th:text="${ride.distance}"></span>
+
+km
+
+</p>
+
+<hr>
+
+</div>
+
+<h4>
+
+Dynamic Pricing
+
+</h4>
+
+<p>
+
+Fare depends on
+
+distance,
+
+traffic,
+
+and demand.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div
+th:if="${error}"
+class="alert alert-danger mt-3">
+
+<span th:text="${error}"></span>
+
+</div>
+
+<div
+th:if="${success}"
+class="alert alert-success mt-3">
+
+<span th:text="${success}"></span>
+
+</div>
+
+</body>
+
+</html>

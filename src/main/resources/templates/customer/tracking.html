@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ride Tracking</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/dashboard.css}">
+
+</head>
+
+<body>
+
+<div class="tracking-container">
+
+    <h2>Ride Tracking</h2>
+
+    <hr>
+
+    <h4>
+        Driver Assigned
+    </h4>
+
+    <p th:text="${ride.driver.name}">
+    </p>
+
+    <p th:text="${ride.driver.vehicleNo}">
+    </p>
+
+    <p>
+        Status:
+        <span th:text="${ride.status}">
+        </span>
+    </p>
+<br><br>
+
+<br><br>
+
+<a th:href="@{/dashboard}" style="
+padding:12px 20px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:6px;">
+    ← Back to Dashboard
+</a>
+</div>
+
+</body>
+
+</html>

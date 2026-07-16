@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Ride History</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .ride-card{
+            background:white;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,.1);
+        }
+
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Ride History</h2>
+
+<div th:if="${rides.isEmpty()}">
+
+    <div class="ride-card">
+        No rides found.
+    </div>
+
+</div>
+
+<div th:each="ride : ${rides}" class="ride-card">
+
+    <h3>
+        Driver:
+        <span th:text="${ride.driver.name}">
+            Driver Name
+        </span>
+    </h3>
+
+    <p>
+        Pickup:
+        <span th:text="${ride.pickup}"></span>
+    </p>
+
+    <p>
+        Destination:
+        <span th:text="${ride.destination}"></span>
+    </p>
+
+    <p>
+        Fare:
+        ₹<span th:text="${#numbers.formatDecimal(ride.fare,0,0)}"></span>
+    </p>
+
+    <p>
+        Status:
+        <span th:text="${ride.status}"></span>
+    </p>
+
+    <div th:if="${ride.status == 'COMPLETED'}">
+
+        <form th:action="@{/customer/rateDriver}" method="post">
+
+            <input type="hidden"
+                   name="rideId"
+                   th:value="${ride.id}">
+
+            <label>Rate Driver:</label>
+
+            <select name="rating">
+                <option value="1">⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+            </select>
+
+            <button type="submit">
+                Submit Rating
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

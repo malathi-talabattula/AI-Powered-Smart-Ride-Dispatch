@@ -1,0 +1,46 @@
+.telemetry-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,
+    minmax(250px,1fr));
+
+    gap:20px;
+
+    margin-top:20px;
+}
+
+.driver-card{
+
+    background:#0f172a;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    border:1px solid #1e293b;
+
+    transition:.3s;
+}
+
+.driver-card:hover{
+
+    transform:
+    translateY(-5px);
+}
+
+.online{
+
+    color:#22c55e;
+}
+
+.offline{
+
+    color:#ef4444;
+}
+
+.busy{
+
+    color:#f59e0b;
+}

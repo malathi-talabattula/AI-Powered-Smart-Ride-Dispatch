@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<link rel="stylesheet" th:href="@{/css/driver-dashboard.css}">
+    <meta charset="UTF-8">
+    <title>Driver Dashboard</title>
+
+   
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>SmartRide</h2>
+
+        <div class="profile">
+
+            <h3 th:text="${driver.name}">
+                Driver Name
+            </h3>
+
+            <p>
+                Rating :
+                ⭐
+                <span th:text="${driver.rating == null ? '0.0' : #numbers.formatDecimal(driver.rating,1,1)}">
+                    0
+                </span>
+            </p>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a th:href="@{/driver/dashboard}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/driver/history}">
+                    Ride History
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/driver/profile}">
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a th:href="@{/logout}">
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <h1>Driver Dashboard</h1>
+
+        <!-- Statistics -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Today's Earnings</h3>
+
+                <h2>
+    ₹<span th:text="${#numbers.formatDecimal(earnings,0,0)}">0</span>
+</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Completed Rides</h3>
+
+                <h2 th:text="${completed}">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Active Rides</h3>
+
+                <h2 th:text="${active}">
+                    0
+                </h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Rating</h3>
+
+                <h2>
+                    ⭐
+<span th:text="${driver.rating == null ? '0.0' : #numbers.formatDecimal(driver.rating,1,1)}">                        0
+                    </span>
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- Ride Requests -->
+
+        <h2>Ride Requests</h2>
+
+        <div th:if="${requests.isEmpty()}">
+
+            <div class="ride-card">
+
+                <h3>No Ride Requests Available</h3>
+
+            </div>
+
+        </div>
+
+        <div th:each="ride : ${requests}" class="ride-card">
+
+            <h3 th:text="${ride.customer.name}">
+                Customer
+            </h3>
+
+            <p>
+                <strong>Pickup :</strong>
+                <span th:text="${ride.pickup}"></span>
+            </p>
+
+            <p>
+                <strong>Destination :</strong>
+                <span th:text="${ride.destination}"></span>
+            </p>
+
+            <p>
+                <strong>Fare :</strong>
+                ₹<span th:text="${ride.fare}"></span>
+            </p>
+
+            <p>
+                <strong>Status :</strong>
+                <span th:text="${ride.status}"></span>
+            </p>
+
+            <form th:action="@{/driver/acceptRide}" method="post">
+
+                <input type="hidden"
+                       name="rideId"
+                       th:value="${ride.id}">
+
+                <button class="accept">
+                    Accept
+                </button>
+
+            </form>
+
+            <form th:action="@{/driver/rejectRide}" method="post">
+
+                <input type="hidden"
+                       name="rideId"
+                       th:value="${ride.id}">
+
+                <button class="reject">
+                    Reject
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Active Rides -->
+
+        <h2 style="margin-top:40px;">
+            Active Rides
+        </h2>
+
+        <div th:if="${activeRides.isEmpty()}">
+
+            <div class="ride-card">
+
+                <h3>No Active Rides</h3>
+
+            </div>
+
+        </div>
+
+        <div th:each="ride : ${activeRides}" class="ride-card">
+
+            <h3 th:text="${ride.customer.name}">
+                Customer
+            </h3>
+
+            <p>
+                <strong>Pickup :</strong>
+                <span th:text="${ride.pickup}"></span>
+            </p>
+
+            <p>
+                <strong>Destination :</strong>
+                <span th:text="${ride.destination}"></span>
+            </p>
+
+            <p>
+                <strong>Fare :</strong>
+                ₹<span th:text="${ride.fare}"></span>
+            </p>
+
+            <p>
+                <strong>Status :</strong>
+                <span th:text="${ride.status}"></span>
+            </p>
+
+            <form th:action="@{/driver/completeRide}" method="post">
+
+                <input type="hidden"
+                       name="rideId"
+                       th:value="${ride.id}">
+
+                <button class="accept">
+                    Complete Ride
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

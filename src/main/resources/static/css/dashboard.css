@@ -1,0 +1,94 @@
+body{
+
+    background:#020617;
+
+    color:white;
+}
+
+.navbar{
+
+    background:#0f172a !important;
+
+    border-bottom:
+    1px solid #1e293b;
+}
+
+.dashboard-card{
+
+    background:#0f172a;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    border:1px solid #1e293b;
+
+    box-shadow:
+    0 5px 20px
+    rgba(0,0,0,.4);
+}
+
+.dashboard-card h4{
+
+    color:#f59e0b;
+}
+
+.map-panel{
+
+    height:550px;
+}
+
+.map-placeholder{
+
+    height:450px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#111827;
+
+    border-radius:15px;
+
+    color:#64748b;
+
+    font-size:30px;
+}
+
+.tracking-container{
+
+    width:800px;
+
+    margin:50px auto;
+
+    padding:30px;
+
+    background:#0f172a;
+
+    border-radius:20px;
+
+    border:1px solid #1e293b;
+}
+
+.status-step{
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+    border-radius:10px;
+
+    background:#1e293b;
+}
+
+.active-status{
+
+    background:#14532d;
+
+    border-left:
+    5px solid #22c55e;
+}
