@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.smartride.entity.Driver;
 import com.smartride.repository.DriverRepository;
+import com.smartride.repository.RideRepository;
 
 @Service
 public class DriverAssignmentService {
@@ -14,14 +15,26 @@ public class DriverAssignmentService {
     @Autowired
     private DriverRepository driverRepository;
 
+    @Autowired
+    private RideRepository rideRepository;
+
     public Driver assignDriver() {
 
-    List<Driver> drivers = driverRepository.findByAvailableTrue();
+        List<Driver> drivers =
+                driverRepository.findByAvailableTrue();
 
-    if (drivers.isEmpty()) {
+        for (Driver driver : drivers) {
+
+            long activeRides =
+                    rideRepository.countByDriverAndStatus(
+                            driver,
+                            "ACTIVE");
+
+            if (activeRides == 0) {
+                return driver;
+            }
+        }
+
         return null;
     }
-
-    return drivers.get(0);
-}
 }

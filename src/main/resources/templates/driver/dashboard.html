@@ -4,6 +4,12 @@
 <head>
 <link rel="stylesheet" th:href="@{/css/driver-dashboard.css}">
     <meta charset="UTF-8">
+    <div th:if="${error}"
+     class="alert alert-danger">
+
+    <span th:text="${error}"></span>
+
+</div>
     <title>Driver Dashboard</title>
 
    

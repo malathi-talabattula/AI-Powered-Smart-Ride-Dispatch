@@ -44,10 +44,19 @@
         SMART RIDE DISPATCH
     </span>
 
-    <a href="/logout"
-       class="btn btn-warning">
-        Logout
-    </a>
+    <div>
+
+        <a href="/customer/history"
+           class="btn btn-info me-2">
+            Ride History
+        </a>
+
+        <a href="/logout"
+           class="btn btn-warning">
+            Logout
+        </a>
+
+    </div>
 
 </nav>
 
@@ -280,64 +289,92 @@ Ride #
 
 <div class="col-md-3">
 
-<div class="dashboard-card">
+    <!-- AI Fare Prediction -->
 
-<h4>Fare Information</h4>
+    <div class="dashboard-card">
 
-<div th:if="${rides.isEmpty()}">
+        <h4>🤖 AI Fare Prediction</h4>
 
-<p>
+        <div th:if="${rides.isEmpty()}">
 
-Book a ride to see fare estimate.
+            <p>
+                Book a ride to view AI fare prediction.
+            </p>
 
-</p>
+        </div>
 
-</div>
+        <div th:each="ride : ${rides}">
 
-<div
-th:each="ride : ${rides}">
+            <p>
+                <b>Traffic Level:</b>
+                Medium
+            </p>
 
-<p>
+            <p>
+                <b>Demand Level:</b>
+                High
+            </p>
 
-<b>Estimated Fare :</b>
+            <p>
+                <b>Predicted Fare:</b>
+                ₹<span th:text="${ride.fare}"></span>
+            </p>
 
-₹<span th:text="${ride.fare}"></span>
+            <hr>
 
-</p>
+        </div>
 
-<p>
+    </div>
 
-<b>Distance :</b>
+    <!-- Fare Information -->
 
-<span th:text="${ride.distance}"></span>
+    <div class="dashboard-card">
 
-km
+        <h4>Fare Information</h4>
 
-</p>
+        <div th:if="${rides.isEmpty()}">
 
-<hr>
+            <p>
+                Book a ride to see fare estimate.
+            </p>
 
-</div>
+        </div>
 
-<h4>
+        <div th:each="ride : ${rides}">
 
-Dynamic Pricing
+            <p>
+                <b>Estimated Fare :</b>
+                ₹<span th:text="${ride.fare}"></span>
+            </p>
 
-</h4>
+            <p>
+                <b>Distance :</b>
+                <span th:text="${ride.distance}"></span>
+                km
+            </p>
 
-<p>
+            <hr>
 
-Fare depends on
+        </div>
 
-distance,
+        <h4>
+            Dynamic Pricing
+        </h4>
 
-traffic,
+        <p>
+            Fare depends on distance,
+            traffic, and demand.
+        </p>
+        </div>
+        <div class="dashboard-card">
 
-and demand.
+    <h4>Demand Forecast</h4>
 
-</p>
+    <p th:text="${demand}"></p>
 
-</div>
+
+
+    </div>
 
 </div>
 

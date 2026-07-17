@@ -35,7 +35,13 @@ public String dashboard(HttpSession session, Model model) {
     }
 
     model.addAttribute("driver", driver);
+String error =
+        (String) session.getAttribute("error");
 
+if(error != null){
+    model.addAttribute("error", error);
+    session.removeAttribute("error");
+}
     // Ride Requests
     List<Ride> requests =
             rideRepository.findByDriverAndStatus(driver, "REQUESTED");
@@ -82,27 +88,45 @@ public String history(HttpSession session, Model model) {
     return "driver/history";
 }
 
-    @PostMapping("/driver/acceptRide")
-    public String acceptRide(@RequestParam Long rideId) {
+  @PostMapping("/driver/acceptRide")
+public String acceptRide(
+        @RequestParam Long rideId,
+        HttpSession session) {
 
-        Ride ride = rideRepository.findById(rideId).orElse(null);
+    Driver driver =
+            (Driver) session.getAttribute("driver");
 
-        if (ride != null) {
+    long activeRideCount =
+            rideRepository.countByDriverAndStatus(
+                    driver,
+                    "ACTIVE");
 
-            ride.setStatus("ACTIVE");
+    if(activeRideCount > 0) {
 
-            Driver driver = ride.getDriver();
-
-            driver.setAvailable(false);
-
-            driverRepository.save(driver);
-
-            rideRepository.save(ride);
-        }
+        session.setAttribute(
+                "alert",
+                "You already have an active ride. Complete it first.");
 
         return "redirect:/driver/dashboard";
     }
 
+    Ride ride =
+            rideRepository.findById(rideId)
+                          .orElse(null);
+
+    if(ride != null) {
+
+        ride.setStatus("ACTIVE");
+
+        driver.setAvailable(false);
+
+        driverRepository.save(driver);
+
+        rideRepository.save(ride);
+    }
+
+    return "redirect:/driver/dashboard";
+}
     @PostMapping("/driver/completeRide")
     public String completeRide(@RequestParam Long rideId) {
 

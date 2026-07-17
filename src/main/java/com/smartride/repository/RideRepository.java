@@ -17,7 +17,8 @@ public interface RideRepository extends JpaRepository<Ride, Long> {
     List<Ride> findByDriverAndStatus(
             Driver driver,
             String status);
-
+List<Ride> findByCustomerAndCustomerVisibleTrue(
+        Customer customer);
     List<Ride> findByDriver(Driver driver);
 
     List<Ride> findByCustomerAndStatusNot(

@@ -33,6 +33,8 @@ public class Ride {
 
     private Double distance;
 
+    private Boolean customerVisible = true;
+
     private Double fare;
 
     private String status;
@@ -70,6 +72,14 @@ public class Ride {
     public Double getDistance() {
         return distance;
     }
+
+    public Boolean getCustomerVisible() {
+    return customerVisible;
+}
+
+public void setCustomerVisible(Boolean customerVisible) {
+    this.customerVisible = customerVisible;
+}
 
     public Double getFare() {
         return fare;

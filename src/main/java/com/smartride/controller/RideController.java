@@ -28,14 +28,9 @@ public class RideController {
         Customer customer =
                 (Customer) session.getAttribute("customer");
 
-        if (customer == null) {
-
-            model.addAttribute(
-                    "error",
-                    "Customer Not Found");
-
-            return "customer/dashboard";
-        }
+      if (customer == null) {
+    return "redirect:/login";
+}
 
         Ride ride =
                 rideService.bookRide(
@@ -43,14 +38,12 @@ public class RideController {
                         pickup,
                         destination);
 
-        if (ride == null) {
+       if (ride == null) {
 
-            model.addAttribute(
-                    "error",
-                    "No Driver Available");
+    session.setAttribute("error", "No Driver Available");
 
-            return "customer/dashboard";
-        }
+    return "redirect:/dashboard";
+}
 
         model.addAttribute(
                 "ride",

@@ -1,14 +1,14 @@
 package com.smartride.service;
 
-import com.smartride.entity.Customer;
-import com.smartride.entity.Driver;
-import com.smartride.entity.Ride;
-import com.smartride.repository.RideRepository;
+import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import com.smartride.entity.Customer;
+import com.smartride.entity.Driver;
+import com.smartride.entity.Ride;
+import com.smartride.repository.RideRepository;
 
 @Service
 public class RideService {
@@ -19,8 +19,11 @@ public class RideService {
     @Autowired
     private DistanceService distanceService;
 
-    @Autowired
-    private FareService fareService;
+   @Autowired
+private MLFarePredictionService farePredictionService;
+@Autowired
+private MLDemandPredictionService demandPredictionService;
+
 
     @Autowired
     private DriverAssignmentService
@@ -37,10 +40,28 @@ public class RideService {
                                 pickup,
                                 destination);
 
-        double fare =
-                fareService
-                        .calculateFare(
-                                distance);
+       String demand =
+        demandPredictionService.predictDemand();
+
+int demandLevel;
+
+if(demand.equals("HIGH")) {
+    demandLevel = 3;
+}
+else if(demand.equals("MEDIUM")) {
+    demandLevel = 2;
+}
+else {
+    demandLevel = 1;
+}
+
+int trafficLevel = 2;
+
+double fare =
+        farePredictionService.predictFare(
+                distance,
+                trafficLevel,
+                demandLevel);
 
         Driver driver =
                 driverAssignmentService
@@ -49,7 +70,8 @@ public class RideService {
         if(driver == null) {
             return null;
         }
-
+ 
+        
         Ride ride = new Ride();
 
         ride.setCustomer(customer);
